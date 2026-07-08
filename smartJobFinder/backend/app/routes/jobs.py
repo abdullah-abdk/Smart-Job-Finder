@@ -41,6 +41,8 @@ def job_helper(job) -> dict:
         "postedDate": job["posted_date"].isoformat() if job.get("posted_date") else None
     }
 
+
+
 # Create job (Admin only)
 @router.post("/create", response_model=JobResponse)
 async def create_job(job_data: JobCreate, token: str = Depends(oauth2_scheme)):
@@ -101,6 +103,8 @@ async def create_job(job_data: JobCreate, token: str = Depends(oauth2_scheme)):
     
     return JobResponse(**job_helper(created_job))
 
+
+
 @router.get("/", response_model=List[JobResponse])
 async def get_jobs(
     search: Optional[str] = Query(None, description="Search by title, company, or skills"),
@@ -144,6 +148,8 @@ async def get_jobs(
     
     return [JobResponse(**job_helper(job)) for job in jobs]
 
+
+
 @router.get("/{job_id}", response_model=JobResponse)
 async def get_job_by_id(job_id: str):
     """Get a specific job by ID (public)"""
@@ -173,6 +179,8 @@ async def get_job_by_id(job_id: str):
         )
     
     return JobResponse(**job_helper(job))
+
+
 
 # Get jobs by logged-in admin (private endpoint)
 @router.get("/admin/my-jobs", response_model=List[JobResponse])
@@ -211,6 +219,8 @@ async def get_my_jobs(token: str = Depends(oauth2_scheme)):
     jobs = await cursor.to_list(length=100)
     
     return [JobResponse(**job_helper(job)) for job in jobs]
+
+
 
 @router.put("/{job_id}", response_model=JobResponse)
 async def update_job(job_id: str, job_data: JobUpdate, token: str = Depends(oauth2_scheme)):
@@ -278,6 +288,7 @@ async def update_job(job_id: str, job_data: JobUpdate, token: str = Depends(oaut
     
     return JobResponse(**job_helper(updated_job))
 
+
 @router.get("/admin/stats/count")
 async def get_admin_jobs_count(token: str = Depends(oauth2_scheme)):
     """Get jobs count statistics for the current admin"""
@@ -320,6 +331,7 @@ async def get_admin_jobs_count(token: str = Depends(oauth2_scheme)):
         "total_jobs": total_jobs,
         "active_jobs": active_jobs
     }
+
 
 @router.get("/admin/{job_id}", response_model=JobResponse)
 async def get_admin_job_by_id(job_id: str, token: str = Depends(oauth2_scheme)):
@@ -380,6 +392,7 @@ async def get_admin_job_by_id(job_id: str, token: str = Depends(oauth2_scheme)):
         )
     
     return JobResponse(**job_helper(job))
+
 
 @router.delete("/{job_id}")
 async def delete_job(job_id: str, token: str = Depends(oauth2_scheme)):

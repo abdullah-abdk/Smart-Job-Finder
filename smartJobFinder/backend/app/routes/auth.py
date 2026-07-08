@@ -13,6 +13,7 @@ from app.models.user import (
     ResetPasswordRequest,
     UserRole
 )
+
 from app.utils.security import (
     verify_password, 
     get_password_hash, 
@@ -26,7 +27,7 @@ logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/auth", tags=["authentication"])
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/login")
 
-# Helper function to convert MongoDB document to dict - SIMPLIFIED
+# Helper function to convert MongoDB document to dict(string) - SIMPLIFIED
 def user_helper(user) -> dict:
     return {
         "_id": str(user["_id"]),  # Convert ObjectId to string

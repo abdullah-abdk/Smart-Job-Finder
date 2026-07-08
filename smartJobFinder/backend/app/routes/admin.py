@@ -110,7 +110,7 @@ async def get_application_analytics(token: str = Depends(oauth2_scheme)):
     
     applications_collection = get_collection(APPLICATIONS_COLLECTION)
     
-    # ✅ COMPLEX AGGREGATION: Applications by status over time
+    # COMPLEX AGGREGATION: Applications by status over time
     pipeline = [
         {
             "$group": {

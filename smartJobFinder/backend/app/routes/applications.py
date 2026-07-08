@@ -29,7 +29,7 @@ def application_helper(app) -> dict:
         "job_title": app.get("job_title", ""),
         "job_company": app.get("job_company", ""),
         "user_id": app.get("user_id", ""),
-        "user_name": app.get("user_name", ""),
+        "user_name": app.get("user_name", "COMSATS"),
         "user_email": app.get("user_email", ""),
         "user_phone": app.get("user_phone", ""),
         "cover_letter": app.get("cover_letter", ""),
@@ -150,7 +150,7 @@ async def apply_for_job(
         "job_title": job.get("title", ""),
         "job_company": job.get("company", ""),
         "user_id": str(user["_id"]),
-        "user_name": user.get("full_name", ""),
+        "user_name": user.get("full_name", "COMSATS"),
         "user_email": user_email,
         "user_phone": profile.get("phone") if profile else None,
         "cover_letter": application_data.cover_letter,
@@ -190,7 +190,7 @@ async def apply_for_job(
         background_tasks.add_task(
             email_service.send_application_confirmation,
             to_email=user_email,
-            user_name=user.get("full_name", ""),
+            user_name=user.get("full_name", "COMSATS"),
             job_title=job.get("title", ""),
             company=job.get("company", "")
         )
@@ -198,6 +198,8 @@ async def apply_for_job(
         logger.error(f"Failed to queue confirmation email: {e}")
      
     return ApplicationResponse(**application_helper(created_app))
+
+
 
 # Get applications for admin's jobs
 @router.get("/admin/applicants", response_model=List[ApplicationResponse])
@@ -265,8 +267,9 @@ async def get_admin_applicants(
     
     return [ApplicationResponse(**application_helper(app)) for app in applications]
 
-# CORRECTED SECTION - Replace lines 280-310 in your applications.py
 
+
+# CORRECTED SECTION - Replace lines 280-310 in your applications.py
 @router.put("/{application_id}/status", response_model=ApplicationResponse)
 async def update_application_status(
     application_id: str,
@@ -349,7 +352,7 @@ async def update_application_status(
     # Get updated application
     updated_app = await applications_collection.find_one({"_id": app_object_id})
     
-    # ✅ FIXED: Send status update email with proper indentation
+    # FIXED: Send status update email with proper indentation
     if update_data.status and background_tasks:
         application_user = await users_collection.find_one({"_id": ObjectId(application["user_id"])})
         if application_user:
@@ -357,7 +360,7 @@ async def update_application_status(
                 background_tasks.add_task(
                     email_service.send_application_status_update,
                     to_email=application_user["email"],
-                    user_name=application_user.get("full_name", ""),
+                    user_name=application_user.get("full_name", "COMSATS"),
                     job_title=application.get("job_title", ""),
                     company=application.get("job_company", ""),
                     new_status=update_data.status
@@ -366,6 +369,7 @@ async def update_application_status(
                 logger.error(f"Failed to queue status update email: {e}")
     
     return ApplicationResponse(**application_helper(updated_app))
+
 
 # Add this to app/routes/applications.py
 @router.get("/my-applications", response_model=List[ApplicationResponse])
@@ -396,6 +400,8 @@ async def get_my_applications(token: str = Depends(oauth2_scheme)):
     applications = await cursor.to_list(length=100)
     
     return [ApplicationResponse(**application_helper(app)) for app in applications]
+
+
 
 # Get application statistics for admin dashboard
 @router.get("/admin/stats")

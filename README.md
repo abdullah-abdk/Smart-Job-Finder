@@ -1,2 +1,2 @@
 # smart-job-finder
-Advanced Database Semester Project - Smart Job Finder Platform
+Advanced Database Semester Project - COMSATS Platform

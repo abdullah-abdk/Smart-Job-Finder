@@ -63,6 +63,7 @@ async def get_saved_jobs(token: str = Depends(oauth2_scheme)):
     
     return [SavedJobResponse(**saved_job_helper(job)) for job in saved_jobs]
 
+
 @router.post("/", response_model=SavedJobResponse)
 async def save_job(
     saved_job_data: SavedJobCreate,
@@ -149,6 +150,7 @@ async def save_job(
     
     return SavedJobResponse(**saved_job_helper(saved_job))
 
+
 @router.delete("/{job_id}")
 async def unsave_job(job_id: str, token: str = Depends(oauth2_scheme)):
     """Unsave/remove a job from saved jobs"""
@@ -198,6 +200,7 @@ async def unsave_job(job_id: str, token: str = Depends(oauth2_scheme)):
         "deleted_count": result.deleted_count
     }
 
+
 @router.get("/check/{job_id}")
 async def check_if_saved(job_id: str, token: str = Depends(oauth2_scheme)):
     """Check if a job is saved by current user"""
@@ -239,6 +242,7 @@ async def check_if_saved(job_id: str, token: str = Depends(oauth2_scheme)):
         "is_saved": bool(saved_job),
         "job_id": job_id
     }
+
 
 @router.get("/count")
 async def get_saved_jobs_count(token: str = Depends(oauth2_scheme)):

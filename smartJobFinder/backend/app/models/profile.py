@@ -31,3 +31,4 @@ class ProfileResponse(ProfileBase):
 
     class Config:
         orm_mode = True
+        

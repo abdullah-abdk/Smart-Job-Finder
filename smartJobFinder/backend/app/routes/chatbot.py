@@ -173,6 +173,7 @@ async def get_user_conversations(
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Error: {str(e)}")
 
+
 @router.delete("/conversations/{conversation_id}")
 async def delete_conversation(
     conversation_id: str,
@@ -197,6 +198,7 @@ async def delete_conversation(
         
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Error: {str(e)}")
+
 
 @router.post("/chat/new")
 async def start_new_conversation(

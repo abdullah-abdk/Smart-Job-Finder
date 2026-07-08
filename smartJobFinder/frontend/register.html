@@ -79,7 +79,8 @@
                     <input type="email" class="form-control rounded-pill input-field" id="registerEmail" required>
                     <div class="error-message" id="emailError">Please enter a valid email address</div>
                     <div class="error-message" id="emailExistsError">An account with this email already exists. Please
-                        <a href="login.html" class="alert-link">login here</a>.</div>
+                        <a href="login.html" class="alert-link">login here</a>.
+                    </div>
                 </div>
 
                 <div class="mb-3 password-field">
@@ -411,7 +412,7 @@
                         submitBtn.disabled = false;
                         return;
                     }
-                    
+
                     if (response.ok) {
                         // Registration successful
                         console.log('Registration successful:', data);
@@ -420,11 +421,11 @@
                         alert(data.message || 'Account created successfully!');
 
                         // For REGULAR users: Redirect to complete profile page
-                       if (!isAdminRegistration) {
-    localStorage.setItem('temp_access_token', data.access_token);
-    localStorage.setItem('temp_user', JSON.stringify(data.user));
-    window.location.href = 'upload-cv.html?new_user=true';
-}
+                        if (!isAdminRegistration) {
+                            localStorage.setItem('temp_access_token', data.access_token);
+                            localStorage.setItem('temp_user', JSON.stringify(data.user));
+                            window.location.href = 'upload-cv.html?new_user=true';
+                        }
                         // For ADMIN users: Redirect to login page
                         else {
                             alert('Admin account created successfully! Please login with your new admin credentials.');
@@ -494,10 +495,10 @@
             }
         });
         if (!isAdminRegistration) {
-    localStorage.setItem('temp_access_token', data.access_token);
-    localStorage.setItem('temp_user', JSON.stringify(data.user));
-    window.location.href = 'upload-cv.html?new_user=true';
-}
+            localStorage.setItem('temp_access_token', data.access_token);
+            localStorage.setItem('temp_user', JSON.stringify(data.user));
+            window.location.href = 'upload-cv.html?new_user=true';
+        }
     </script>
 </body>
 

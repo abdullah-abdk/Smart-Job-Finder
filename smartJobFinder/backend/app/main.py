@@ -20,8 +20,8 @@ from app.routes import stats
 from app.routes.admin import router as admin_router
 from app.routes import user_enhancements
 from app.routes import chatbot
-
 from app.routes import matching
+
 # Configure logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -36,7 +36,7 @@ app = FastAPI(
 # CORS middleware
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.CORS_ORIGINS,
+    allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -60,12 +60,12 @@ app.include_router(matching.router)
 @app.on_event("startup")
 async def startup_db_client():
     await db.connect_to_database()
-    logger.info("✅ Database connected")
+    logger.info(" Database connected")
 
 @app.on_event("shutdown")
 async def shutdown_db_client():
     await db.close_database_connection()
-    logger.info("✅ Database connection closed")
+    logger.info(" Database connection closed")
 
 @app.get("/")
 async def root():
